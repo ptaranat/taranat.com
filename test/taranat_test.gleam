@@ -359,10 +359,11 @@ pub fn book_club_shelves_test() {
       {\"isbn\": \"1\", \"title\": \"Carried\", \"author\": \"A\", \"collection\": \"book club\", \"month\": \"2026-10\", \"product_url\": \"https://www.dungeonbooks.com/product/x/1\"},
       {\"isbn\": \"9781250406811\", \"title\": \"Gone\", \"author\": \"B\", \"collection\": \"book club\", \"month\": \"2026-03\", \"buy_url\": \"https://bookshop.org/a/108216/9781250406811\"},
       {\"isbn\": \"3\", \"title\": \"Scary\", \"author\": \"C\", \"collection\": \"horror book club\", \"month\": \"2025-10\"},
-      {\"isbn\": \"4\", \"title\": \"Romance\", \"author\": \"D\", \"collection\": \"fantasy romance\"}
+      {\"isbn\": \"4\", \"title\": \"Romance\", \"author\": \"D\", \"collection\": \"fantasy romance book club\", \"month\": \"2027-01\"},
+      {\"isbn\": \"5\", \"title\": \"Unlisted\", \"author\": \"E\", \"collection\": \"poetry book club\"}
     ]}"
 
-  let assert [sff, horror] = reading.book_clubs(source)
+  let assert [sff, horror, romance] = reading.book_clubs(source)
   sff.title |> should.equal("Sci-Fi & Fantasy book club")
   let assert [carried, gone] = sff.books
   carried.url |> should.equal("https://www.dungeonbooks.com/product/x/1")
@@ -374,6 +375,10 @@ pub fn book_club_shelves_test() {
   horror.title |> should.equal("Horror book club")
   let assert [scary] = horror.books
   scary.url |> should.equal("https://bookshop.org/a/108216/3")
+
+  romance.title |> should.equal("Fantasy Romance book club")
+  let assert [only] = romance.books
+  only.month |> should.equal("Jan 2027")
 }
 
 pub fn book_club_shelves_survive_bad_json_test() {

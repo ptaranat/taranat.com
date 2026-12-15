@@ -23,6 +23,7 @@ const book_club_file = "content/shelves/book-club.json"
 const clubs = [
   #("book club", "Sci-Fi & Fantasy book club"),
   #("horror book club", "Horror book club"),
+  #("fantasy romance book club", "Fantasy Romance book club"),
 ]
 
 /// Covers keyed by the edition we sell, where that edition's art is wrong for
